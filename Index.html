@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Say Yes Only</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+            padding: 20px;
+        }
+
+        /* 🎞️ GIF */
+        .gif-section {
+            margin-bottom: 30px;
+        }
+
+        .gif-section img {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        /* 🔘 Buttons */
+        .button-section {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            font-size: 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            transition: all 0.2s ease;
+        }
+
+        #growBtn {
+            background-color: #2196F3;
+        }
+
+        #textBtn {
+            background-color: #ff5722;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 🎞️ GIF -->
+    <div class="gif-section">
+        <img id="gifImage" src="gif1.gif" alt="GIF">
+    </div>
+
+    <div>
+        <h2>Do You Love Me </h2 >
+    </div>
+
+    <!-- 🔘 Buttons -->
+    <div class="button-section">
+    <button id="growBtn">YES</button>
+    <button id="textBtn">NO</button>
+</div>
+
+<script>
+    const growBtn = document.getElementById("growBtn");
+    const textBtn = document.getElementById("textBtn");
+    const gifImage = document.getElementById("gifImage");
+
+    const gifs = ["gif1.gif", "gif2.gif", "gif3.gif", "gif4.gif", "gif5.gif"];
+    let gifIndex = 0;
+
+    // Grow Button sizes
+    let growFontSize = 18;
+    let growPadding = 15;
+
+    // CLICK ME Button sizes
+    let textFontSize = 18;
+    let textPaddingY = 15; 
+    let textPaddingX = 30; 
+    const minFontSize = 10;
+    const minPaddingY = 5;
+    const minPaddingX = 10;
+
+    // YES button click → change GIF, remove NO button, and redirect
+    growBtn.addEventListener("click", () => {
+        // Change GIF
+        gifIndex = (gifIndex + 1) % gifs.length;
+        gifImage.src = gifs[gifIndex];
+
+        // Remove NO button
+        if (textBtn) {
+            textBtn.remove();
+        }
+
+        // Redirect to another page
+        window.location.href = "1.html"; // <-- replace with your target page
+    });
+
+    // NO button → grow YES button & shrink itself
+    textBtn.addEventListener("click", () => {
+        growFontSize += 2;
+        growPadding += 2;
+        growBtn.style.fontSize = growFontSize + "px";
+        growBtn.style.padding = growPadding + "px " + (growPadding * 2) + "px";
+
+        if (textFontSize > minFontSize) textFontSize -= 1;
+        if (textPaddingY > minPaddingY) textPaddingY -= 1;
+        if (textPaddingX > minPaddingX) textPaddingX -= 2;
+
+        textBtn.style.fontSize = textFontSize + "px";
+        textBtn.style.padding = textPaddingY + "px " + textPaddingX + "px";
+    });
+</script>
+
+
+</body>
+</html>
